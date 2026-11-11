@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>우리 아이 과자 정리본</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+ --paper:#F8F5EE; --card:#FFFDF8; --ink:#33403A; --deep:#1E3D31; --pine:#2F5B49; --line:#E3DED2;
+ --mum:#F4B323; --mumsoft:#FCEBC2; --good:#CDEBD8; --mid:#EAF4E4; --bad:#F8D2A6; --warn:#F6D2D2; --muted:#878A82;
+ --display:"Hahmlet",serif; --body:"Noto Sans KR",system-ui,sans-serif;
+ /* 레이아웃: 휴대폰 한 줄 읽기. 위에서 아래로 기준 → 고민 → 비교 → 제품 → 선택 */
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color-scheme:light;overflow-x:clip}
+.tablewrap{max-width:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+h1,h2,h3{font-family:var(--display);color:var(--deep);text-wrap:balance;margin:0}
+h1{font-size:32px;line-height:1.35;letter-spacing:-.02em}
+h1 mark{background:linear-gradient(transparent 58%,var(--mumsoft) 58%);color:inherit}
+h2{font-size:24px;line-height:1.4;margin:0 0 6px}
+h3{font-size:19px;line-height:1.35}
+.eyebrow{font-size:13px;font-weight:700;color:var(--pine);letter-spacing:.04em;margin:0 0 10px}
+.lead{margin:14px 0 0}
+section{margin-top:44px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+a{color:var(--pine)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mum);outline-offset:2px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.jump a{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--deep);font-size:14.5px;font-weight:500}
+.jump a.hot{background:var(--mum);border-color:var(--mum);font-weight:700}
+.criteria{counter-reset:c;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.criteria li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.criteria li::before{counter-increment:c;content:counter(c);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.criteria b{color:var(--deep);font-size:17px}
+.criteria p{margin:4px 0 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pack,.chip,.badchip{display:inline-block;border-radius:8px;padding:2px 8px;font-size:14px;line-height:1.5}
+.pack.good,td.pk.good{background:var(--good)} .pack.mid,td.pk.mid{background:var(--mid)} .pack.bad,td.pk.bad{background:var(--bad)} .pack.none{background:#eee}
+.badchip.warn,td.bd.warn,td.many{background:var(--warn)}
+td.many{font-weight:700;color:#8A2B2B} .badchip.clean,td.bd.clean{background:var(--mid)}
+.worry{display:grid;gap:12px}
+.worry article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.worry h3{font-size:18px}
+.worry p{margin:4px 0 10px;font-size:15px}
+.worry p.sweet{margin:12px 0 0;padding:9px 11px;background:var(--mid);border-radius:10px;font-size:13.5px;line-height:1.55}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mini li{display:flex;gap:10px;align-items:center}
+.mini img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line);flex:none}
+.mini b{display:block;font-weight:700;color:var(--deep);font-size:15px;line-height:1.35}
+.mini small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;font-size:14px;min-width:760px;width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+thead th{background:var(--deep);color:#fff;font-weight:700;font-size:13.5px;position:sticky;top:0}
+tbody th{text-align:left;font-weight:500;background:var(--card);position:sticky;left:0;min-width:150px;max-width:164px;border-right:1px solid var(--line);font-size:13.5px}
+td.pr{font-size:15px;white-space:nowrap;background:#FFFCF2}
+td.pr small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+.gtag{display:inline-block;margin-left:6px;font-style:normal;font-size:11.5px;font-weight:700;background:var(--mum);color:var(--deep);border-radius:999px;padding:1px 7px;vertical-align:1px}
+.disclose{margin:14px 0 0;padding:10px 13px;border-radius:12px;background:var(--mumsoft);font-size:14.5px;color:var(--deep)}
+.ages{margin:8px 0 0;font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.savebtn{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+.vbar button.save{background:#fff;color:var(--deep);border-color:#fff}
+.pick ol.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:15px}
+.steps b{color:var(--mum)}
+tbody th a{color:var(--deep);text-decoration:none}
+.tprod{display:flex;align-items:center;gap:8px}
+.tprod img{width:40px;height:40px;flex:none;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.tprod span{line-height:1.35}
+thead th:first-child{position:sticky;left:0;z-index:2}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--deep)}
+.muted{color:var(--muted)!important;font-weight:400!important}
+tr.mum th,tr.mum td{background:var(--mumsoft)}
+tr.mum td.pk.good{background:var(--good)} tr.mum td.bd.clean{background:var(--mid)}
+.scrollhint{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.cards{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.worry,.criteria{grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;scroll-margin-top:12px}
+.card.mum{border:2px solid var(--mum);background:#FFF9EA}
+.card header{display:flex;gap:14px;align-items:center}
+.card header img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line);flex:none}
+.rank{font-size:12.5px;color:var(--pine);font-weight:700}
+.form{margin:2px 0 0;color:var(--muted);font-size:14px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ck{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.ck::before{content:"–  "}
+.ck.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.ck.on::before{content:"✓ "}
+.keyline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.keyline>div{min-width:0}
+.keyline>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 9px}
+.keyline small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.keyline b{display:block;font-size:17px;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.4}
+.keyline em{font-style:normal;font-size:12px;color:var(--muted)}
+.keyline .pack,.keyline .badchip{font-size:13px;margin-top:3px}
+dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.kv{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv.long{grid-column:1/-1}
+.kv.num dd{font-weight:700;color:var(--deep)}
+dt{font-size:12.5px;color:var(--muted)}
+dd{margin:0;font-size:14.5px;line-height:1.5}
+.price{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.pick{background:var(--deep);color:#F4F1E8;border-radius:22px;padding:22px 18px;margin-top:14px}
+.pick h2{color:#fff;margin-top:10px}
+.pickimg{margin:14px 0 4px;background:#fff;border-radius:16px;padding:12px;display:flex;justify-content:center}
+.pickimg img{width:100%;max-width:300px;height:auto;display:block}
+.pick .tag{display:inline-block;background:var(--mum);color:var(--deep);font-weight:700;font-size:13px;border-radius:999px;padding:3px 11px}
+.pick p{margin:10px 0 0}
+.pick ol{margin:12px 0 0;padding-left:20px}
+.pick li{margin:4px 0}
+.pick table{min-width:0;font-size:14.5px;margin-top:12px;background:rgba(255,255,255,.06);border-radius:12px}
+.pick th,.pick td{border-color:rgba(255,255,255,.14);color:#F4F1E8;position:static;background:transparent}
+.pick thead th{background:rgba(255,255,255,.1)}
+.pick td.num{color:#fff}
+.facts{display:grid;gap:8px;margin-top:14px}
+.facts div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:15px}
+.facts b{color:var(--mum)}
+.dose{margin:4px 0 4px;padding-left:18px}.dose li{margin:2px 0}
+.cta{display:block;text-align:center;margin-top:16px;background:var(--mum);color:var(--deep);font-weight:700;border-radius:14px;padding:14px;text-decoration:none;font-size:17px}
+.cta.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:500;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.warnlist{margin:0;padding-left:20px}
+.warnlist li{margin:6px 0}
+
+.saveimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative;cursor:zoom-in}
+.zoomhint{position:absolute;right:10px;bottom:10px;background:var(--deep);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px}
+.viewer{position:fixed;inset:0;z-index:50;background:#16231D;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.vbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 12px;flex:none}
+.vbar span{margin-right:auto;color:#fff;font-size:14px}
+.vbar button{min-width:44px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:17px;font-weight:700;padding:0 12px}
+.vbar button.close{background:var(--mum);color:var(--deep);border-color:var(--mum)}
+.vscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.vscroll img{display:block;width:250%;max-width:none;height:auto;background:#fff}
+.saveimg img{display:block;width:100%;height:auto}
+.howto{margin:14px 0 0;padding:14px 16px 14px 34px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15px}
+.howto li{margin:4px 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* ---- 간식 정리본 추가 ---- */
+:root{--sg:#3FA66B;--sy:#F2B92B;--sr:#E0614F;--sgsoft:#E3F3E8;--sysoft:#FDF3D6;--srsoft:#FBE3DF}
+.sig{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px 2px 6px;white-space:nowrap;vertical-align:1px;margin-left:6px;color:var(--deep)}
+.sig i{width:11px;height:11px;border-radius:50%;flex:none}
+.sig.g{background:var(--sgsoft)}.sig.g i{background:var(--sg)}
+.sig.y{background:var(--sysoft)}.sig.y i{background:var(--sy)}
+.sig.r{background:var(--srsoft)}.sig.r i{background:var(--sr)}
+.sig.big{font-size:16px;padding:4px 12px 4px 8px;margin:0}.sig.big i{width:14px;height:14px}
+.lanes{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.lane{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top-width:6px}
+.lane.g{border-top-color:var(--sg)}.lane.y{border-top-color:var(--sy)}.lane.r{border-top-color:var(--sr)}
+.lane h3{display:flex;align-items:center;gap:8px}.lane h3 em{margin-left:auto;font-style:normal;font-family:var(--body);font-size:14px;color:var(--muted)}
+.lane>p{margin:6px 0 10px;font-size:14.5px}
+.lane .mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.mini b .sig{margin-left:4px;font-size:12px}
+.callout{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--mumsoft);font-size:15px;color:var(--deep)}
+.bw{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#1F4E79;background:#DCEAF7;border-radius:6px;padding:0 6px;margin-top:2px}
+.wc{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--pine)}
+.rules{display:grid;gap:6px;margin-top:8px}.rules p{margin:0;font-size:14.5px}.rules .sig{margin:0 6px 0 0}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 8px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.swap:first-of-type{border-top:0}
+.swap>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}
+.swap img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+.swap b{font-size:15px;color:var(--deep);line-height:1.3}.swap .sig{margin:0}
+.swap .arrow{font-size:22px;color:var(--pine);font-weight:700}
+.swap p{grid-column:1/-1;margin:2px 0 0;font-size:14px;text-align:center;color:var(--ink)}
+.facts2{margin:6px 0 0;padding-left:18px;font-size:15px}.facts2 li{margin:6px 0}.facts2 b{color:var(--deep)}
+.todo{display:inline-block;background:#FBE3DF;color:#8A2B2B;font-weight:700;font-size:14.5px;border-radius:8px;padding:4px 9px}
+.todo.dark{display:block;margin-top:14px}
+tbody tr.g th{box-shadow:inset 5px 0 0 var(--sg)}tbody tr.y th{box-shadow:inset 5px 0 0 var(--sy)}tbody tr.r th{box-shadow:inset 5px 0 0 var(--sr)}
+.tprod b{display:block;font-weight:700;color:var(--deep);font-size:14px}.tprod small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+td.over{background:var(--warn);color:#8A2B2B}
+td.o30{color:#8A2B2B;font-weight:700}
+td.ad small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+td.sg .sig{margin:0}
+.pinkdot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--warn);vertical-align:-1px}
+.details{display:grid;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:8px;font-size:20px;color:var(--pine);font-weight:700}
+details[open] summary::after{content:"−"}
+summary img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;flex:none}
+summary>span:first-of-type{flex:1;min-width:0}
+summary b{display:block;color:var(--deep);font-size:15px;line-height:1.35}summary small{display:block;color:var(--muted);font-size:13px}
+summary .sig{margin:0}
+.dbody{padding:0 14px 14px;font-size:14.5px}
+.dbody p{margin:8px 0 0}
+.dbody .ing{font-size:13.5px;line-height:1.6;color:#55605A}
+.g30{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.g30 span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 7px;font-weight:700;color:var(--deep);font-size:14.5px;font-variant-numeric:tabular-nums}
+.g30 small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+@media (min-width:640px){.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.lane .mini{grid-template-columns:minmax(0,1fr)}}
+td.edge{background:#FDEFD3;color:#7A5410}
+.edgedot{display:inline-block;width:12px;height:12px;border-radius:3px;background:#FDEFD3;vertical-align:-1px}
+.edgetxt{display:block;font-size:12px;font-weight:500;color:#7A5410}
+.tprod small.pt{color:var(--pine);font-weight:700}
+.g30 span.over{background:var(--warn);color:#8A2B2B}.g30 span.edge{background:#FDEFD3;color:#7A5410}
+.pt2{color:var(--deep)}
+.tprod small.pt{white-space:nowrap;font-size:11.5px}
+.nogreen{margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:var(--sysoft);font-size:14px;color:var(--deep)}
+.dbody .alt{color:var(--deep)}
+.portion{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.portion img{display:block;width:100%;height:auto}
+.portion figcaption{padding:10px 14px 12px;font-size:15px;color:var(--deep)}
+.portion small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bw.inlane{margin-top:3px}
+.crit{display:grid;gap:10px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cbox h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 10px;font-family:var(--body);font-weight:700}
+.cbox .num{width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.chips4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chips4 span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;font-weight:700;color:var(--deep);font-size:14.5px;line-height:1.3}
+.chips4 small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.chips4 span.mine{background:var(--mumsoft);border-color:var(--mum)}
+.foot2{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.cbox .rules{margin:0}
+.faqh{font-size:17px;margin:20px 0 8px}
+.faq{display:grid;gap:6px}
+.faq details summary{font-weight:700;color:var(--deep);font-size:15px;padding:11px 14px}
+.faq details p{margin:0;padding:0 14px 12px;font-size:14.5px}
+.faq details summary::after{margin-left:auto;padding-left:10px}
+.howto1{margin:12px 0 0;font-size:15px;color:var(--deep)}
+.ladder{margin-top:14px;background:var(--card);border:2px solid var(--mum);border-radius:16px;padding:14px 16px}
+.ladder h3{font-size:18px;margin:0 0 4px}
+.ladder>p{margin:0 0 8px;font-size:15px}
+.ladder ol{margin:0 0 12px;padding-left:22px;display:grid;gap:6px;font-size:15px}
+.ladder ol .sig{margin:0 4px 0 0}
+.ladder ol small{color:var(--muted);font-size:12.5px}
+.ladder ol .bw{margin:0 0 0 4px;vertical-align:1px}
+table.vs{min-width:0;width:100%;font-size:14.5px;border:1px solid var(--line);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden}
+table.vs thead th{position:static;background:var(--deep);font-size:13.5px;line-height:1.35}
+table.vs thead th small{font-weight:500;opacity:.85}
+table.vs tbody th{position:static;min-width:0;font-weight:700;font-size:14px;background:#fff}
+table.vs td{background:#fff;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+table.vs td.o{background:var(--warn);color:#8A2B2B}
+.bwdef{margin:-6px 0 14px;font-size:14px;color:var(--deep)}.bwdef .bw{margin-right:4px}
+.agebox{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.agebox h3{font-size:16px;margin:0 0 8px;font-family:var(--body);font-weight:700}
+table.age{min-width:0;width:100%;font-size:15px;border-collapse:separate;border-spacing:0}
+table.age th,table.age td{position:static;text-align:left;padding:7px 8px;border-bottom:1px dashed var(--line);background:transparent;min-width:0}
+table.age th{font-weight:500;color:var(--muted);width:40%;font-size:14px}
+table.age td b{color:var(--deep);margin-right:6px}
+table.age tr.me th,table.age tr.me td{background:var(--mumsoft)}
+table.age tr:last-child th,table.age tr:last-child td{border-bottom:0}
+table.age th{border-right:0!important}
+#top3{margin-top:32px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin-top:10px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pod .medal{font-size:28px;line-height:1;margin-bottom:4px}
+.pod.gold .medal{font-size:36px}
+.pod img{display:block;height:104px;width:auto;max-width:96%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(30,61,49,.22));position:relative;z-index:1;margin-bottom:-6px}
+.pod.gold img{height:132px}
+.pod .step{width:100%;border-radius:12px 12px 4px 4px;padding:12px 7px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pod .step b{font-size:15px;line-height:1.25}
+.pod.gold .step b{font-size:17px}
+.pod .one{margin:0;font-size:12.5px;line-height:1.45}
+.pod.gold .step{min-height:118px;background:linear-gradient(#F6D365,#E0A92A);color:#3D2B00}
+.pod.silver .step{min-height:96px;background:linear-gradient(#E6EAED,#B9C1C8);color:#26323A}
+.pod.bronze .step{min-height:82px;background:linear-gradient(#E9B48A,#C27C48);color:#3A1F0B}
+.topnote{margin:10px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+</style></head><body><main><p class="eyebrow">찐약사 정리본 · 우리 아이 과자</p>
+<h1>아이 과자 24종,<br><mark>뭘 사 줘야 할까요?</mark></h1>
+<p class="lead">많이 팔리는 아이 과자 24종을 <b>같은 기준 하나</b>로 줄 세웠어요.<br>과자를 끊자는 게 아니라, 덜 걸리는 걸 골라 <b>덜어 주자</b>는 거예요.</p>
+<p class="disclose">나이별 양은 아래 표를 보세요.<br>광고·협찬·링크 없어요. 식약처 자료와 제품 표기로 모았어요(26.11.10).</p>
+<nav class="jump" aria-label="바로가기">
+<a class="hot" href="#top3">추천 TOP3</a><a href="#signal">신호등 한눈에</a><a href="#criteria">신호등 매긴 기준</a><a href="#kind">종류별로 비교</a><a href="#save">한 장으로 저장</a><a href="#compare">24종 숫자 비교</a><a href="#detail">과자별 원재료</a><a href="#rule">덜어 주는 법</a></nav><section id="top3"><h2>찐약사 추천 TOP3</h2><p class="sub">24개 중 성분표로 가장 나았던 과자예요.</p>
+<div class="podium"><div class="pod silver"><span class="medal" aria-label="은메달">🥈</span><img src="top/honey.webp" alt="허니버터칩"><div class="step"><b>허니버터칩</b><p class="one">이름과 달리 30g에 당 1.5g, 첨가물도 0개예요.</p></div></div><div class="pod gold"><span class="medal" aria-label="금메달">🥇</span><img src="top/jagabee.webp" alt="자가비"><div class="step"><b>자가비</b><p class="one">첨가물 0개, 나트륨이 감자 과자 중 가장 낮아요.</p></div></div><div class="pod bronze"><span class="medal" aria-label="동메달">🥉</span><img src="top/cornchip.webp" alt="콘칩"><div class="step"><b>콘칩</b><p class="one">첨가물 0개. 대신 꼭 덜어서 주세요.</p></div></div></div>
+<p class="topnote">광고·협찬 없어요. TOP3도 30g씩 덜어 주세요.</p></section><section id="signal"><h2>신호등 한눈에</h2><p class="sub">30g(과자 한 번 먹는 양) 기준이에요. 같은 색 안에서는 앞쪽일수록 나아요(덜어서 주세요 없는 것 → 첨가물 적은 것 → 숫자 낮은 것).</p>
+<p class="bwdef"><em class="bw">덜어서 주세요</em> 한 봉지를 다 먹으면 기준을 3개 이상 넘어요. 꼭 30g만 덜어 주세요.</p>
+<figure class="portion"><img loading="lazy" decoding="async" src="portion30.jpg" alt="아이 그릇에 감자칩을 30g 정도 덜어 담고, 남은 과자는 봉지에 둔 모습"><figcaption><b>30g은 이 정도예요.</b> 감자칩 반 봉지쯤. 그릇에 이만큼만 덜어 주세요.</figcaption></figure>
+<div class="agebox"><h3>나이별로 이만큼 덜어 주세요</h3>
+<table class="age"><tbody>
+<tr><th>1~2세</th><td><b>약 20g</b> 그릇 2/3</td></tr>
+<tr class="me"><th>3~7세</th><td><b>30g</b> 한 그릇</td></tr>
+<tr><th>초등학생</th><td><b>약 40g</b></td></tr>
+</tbody></table>
+<p class="foot2">나이별 하루 필요 열량 비율로 계산한 찐약사 기준이에요. 신호등은 나이와 상관없이 같아요.</p></div>
+<div class="lanes">
+<article class="lane g"><h3><span class="sig g big"><i aria-hidden="true"></i>사도 돼요</span><em>9종</em></h3><p>기준 안 넘고, 첨가물 1개 이하</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/jagabee.webp" alt=""><span><b>자가비</b><small>30g = 약 2/3봉 · 첨가물 0개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/honey.webp" alt=""><span><b>허니버터칩</b><small>30g = 약 반 봉지 · 첨가물 0개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/cornchip.webp" alt=""><span><b>콘칩</b><small>30g = 약 2/5봉 · 첨가물 0개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/kkokal.webp" alt=""><span><b>꼬깔콘</b><small>30g = 약 반 봉지 · 첨가물 0개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/saewoo.webp" alt=""><span><b>새우깡</b><small>30g = 약 1/3봉 · 첨가물 0개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/pringles.webp" alt=""><span><b>프링글스</b><small>30g = 약 1/4통 · 첨가물 1개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/sun.webp" alt=""><span><b>썬칩</b><small>30g = 약 반 봉지 · 첨가물 1개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/pokachip.webp" alt=""><span><b>포카칩</b><small>30g = 약 반 봉지 · 첨가물 1개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/kkobuk.webp" alt=""><span><b>꼬북칩</b><small>30g = 약 2/5봉 · 첨가물 1개</small><em class="bw inlane">덜어서 주세요</em></span></li></ul></article>
+<article class="lane y"><h3><span class="sig y big"><i aria-hidden="true"></i>가끔만</span><em>7종</em></h3><p>기준을 넘거나, 첨가물 2개</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/matdong.webp" alt=""><span><b>맛동산</b><small>30g = 약 1/3봉 · 첨가물 1개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/banana.webp" alt=""><span><b>바나나킥</b><small>30g = 약 2/5봉 · 첨가물 1개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/muktae.webp" alt=""><span><b>먹태깡</b><small>30g = 약 반 봉지 · 첨가물 1개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/ojing.webp" alt=""><span><b>오징어땅콩</b><small>30g = 약 1/3봉 · 첨가물 0개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/ggul.webp" alt=""><span><b>꿀꽈배기</b><small>30g = 약 1/3봉 · 첨가물 1개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/ace.webp" alt=""><span><b>에이스</b><small>30g = 약 7개 · 첨가물 2개</small><em class="bw inlane">덜어서 주세요</em></span></li><li><img loading="lazy" decoding="async" src="thumb/pepero.webp" alt=""><span><b>빼빼로</b><small>30g = 약 15개 · 첨가물 2개</small><em class="bw inlane">덜어서 주세요</em></span></li></ul></article>
+<article class="lane r"><h3><span class="sig r big"><i aria-hidden="true"></i>바꿔 주세요</span><em>8종</em></h3><p>첨가물 3개 이상</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/gorae.webp" alt=""><span><b>고래밥</b><small>30g = 약 2/3봉 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/yegam.webp" alt=""><span><b>예감</b><small>30g = 약 1봉 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/margaret.webp" alt=""><span><b>마가렛트</b><small>30g = 약 3개 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/chocopie.webp" alt=""><span><b>초코파이 情</b><small>30g = 약 3/4개 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/homerun.webp" alt=""><span><b>홈런볼</b><small>30g = 약 15개 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/kancho.webp" alt=""><span><b>칸쵸</b><small>30g = 약 12개 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/couque.webp" alt=""><span><b>쿠크다스</b><small>30g = 약 4개 · 첨가물 3개</small></span></li><li><img loading="lazy" decoding="async" src="thumb/oreo.webp" alt=""><span><b>오레오</b><small>30g = 약 3/5봉 · 첨가물 3개</small><em class="bw inlane">덜어서 주세요</em></span></li></ul></article>
+</div>
+<div class="ladder"><h3>신호등보다 양이 먼저예요</h3>
+<p><b>사도 돼요를 봉지째</b> 주는 것보다 <b>가끔만을 30g</b> 주는 게 나아요.</p>
+<ol><li><span class="sig g"><i></i>사도 돼요</span> 30g</li>
+<li><span class="sig y"><i></i>가끔만</span> 30g <small>· 자가비는 한 봉지(45g)도 이 정도</small></li>
+<li><span class="sig g"><i></i>사도 돼요</span> 봉지째 <em class="bw">덜어서 주세요</em></li>
+<li><span class="sig r"><i></i>바꿔 주세요</span></li></ol>
+<table class="vs"><thead><tr><th></th><th>꼬깔콘 한 봉지<br><small>사도 돼요 · 67g</small></th><th>맛동산 30g<br><small>가끔만</small></th></tr></thead><tbody>
+<tr><th>열량</th><td class="o">368kcal</td><td>150kcal</td></tr>
+<tr><th>포화지방</th><td class="o">8g</td><td>1.5g</td></tr>
+<tr><th>나트륨</th><td class="o">380mg</td><td>15mg</td></tr>
+<tr><th>당류</th><td>2.2g</td><td class="o">7g</td></tr></tbody></table>
+<p class="foot2">빨간 칸 = 기준을 넘는 숫자</p></div></section><section id="criteria"><h2>신호등 매긴 기준</h2><p class="sub">딱 두 가지만 봤어요.</p>
+<div class="crit">
+<div class="cbox"><h3><span class="num">1</span>30g 먹으면 넘는 게 있나?</h3>
+<div class="chips4"><span><small>열량</small>250kcal</span><span><small>포화지방</small>4g</span><span class="mine"><small>당류 ★</small>5g</span><span class="mine"><small>나트륨 ★</small>200mg</span></div>
+<p class="foot2">★ 찐약사 기준 · 나머지는 식약처 기준</p></div>
+<div class="cbox"><h3><span class="num">2</span>첨가물이 몇 개?</h3>
+<div class="chips4"><span>쇼트닝류</span><span>유화제</span><span>향료</span><span>고감미료</span></div>
+<p class="foot2">허용된 원료지만, 적을수록 좋아요.</p></div>
+<div class="cbox"><h3><span class="num">3</span>그래서 신호등은</h3>
+<div class="rules"><p><span class="sig g"><i></i>사도 돼요</span> 넘는 것 없음 + 첨가물 1개 이하</p>
+<p><span class="sig y"><i></i>가끔만</span> 그 밖의 과자</p>
+<p><span class="sig r"><i></i>바꿔 주세요</span> 첨가물 3개 이상</p></div>
+<p class="foot2">기준을 20% 미만으로 살짝 넘으면 <b>아슬아슬</b>로 보고 통과예요.</p></div>
+</div>
+<h3 class="faqh">궁금할 수 있는 것</h3>
+<div class="faq">
+<details><summary>사도 돼요 봉지째 vs 가끔만 30g, 뭐가 나아요?</summary><p>가끔만 30g이 나아요. 꼬깔콘 한 봉지는 기준 3개(열량·포화지방·나트륨)를 넘고, 맛동산 30g은 1개(당류)만 넘어요.</p></details>
+<details><summary>왜 30g이에요?</summary><p>봉지 크기가 다 달라서 같은 양으로 비교했어요. 30g은 식약처가 정한 과자 한 번 먹는 양이에요.</p></details>
+<details><summary>당류는 왜 5g이에요?</summary><p>WHO 권고로 계산하면 4~6세 아이 첨가당은 하루 약 19g 이하예요. 간식 한 번에 그 4분의 1쯤인 5g까지만 봤어요. 포장엔 첨가당이 따로 안 적혀 있어서 '당류' 숫자로 봤어요.</p></details>
+<details><summary>나트륨은 왜 200mg이에요?</summary><p>3~5세 하루 나트륨 충분섭취량 1,000mg의 5분의 1이에요.</p></details>
+<details><summary>🏆 월드컵 우승 고래밥이 왜 빨간불이에요?</summary><p>월드컵은 영양 숫자만 봤어요. 고래밥은 영양 숫자는 통과지만 첨가물이 3개예요.</p></details>
+<details><summary>쿠크다스는 1개 44kcal인데 왜 빨간불이에요?</summary><p>쿠크다스는 1개 열량은 낮은 편이지만 첨가물이 3가지 들어있어요.</p></details>
+</div>
+</section><section id="kind"><h2>종류별로 비교</h2><p class="sub">비슷한 과자끼리 모았어요. 숫자는 30g 기준이에요.</p><div class="worry"><article id="k-potato"><h3>감자 과자</h3><p class="nogreen">자가비·허니버터칩이 첨가물 0개로 가장 나아요. 예감은 첨가물 3개라 바꿔 주세요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/jagabee.webp" alt=""><span><b>자가비 짭짤한맛<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 2/3봉 · 당류 0.5g · 나트륨 60mg · 포화지방 4.6g · 첨가물 없음</small></span></li><li><img loading="lazy" decoding="async" src="thumb/honey.webp" alt=""><span><b>허니버터칩<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 반 봉지 · 당류 1.5g · 나트륨 115mg · 포화지방 3.5g · 첨가물 없음</small></span></li><li><img loading="lazy" decoding="async" src="thumb/pringles.webp" alt=""><span><b>프링글스 오리지널<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 1/4통 · 당류 0g · 나트륨 141mg · 포화지방 3.7g · 첨가물 유화제</small></span></li><li><img loading="lazy" decoding="async" src="thumb/pokachip.webp" alt=""><span><b>포카칩 오리지널<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 반 봉지 · 당류 0.8g · 나트륨 115mg · 포화지방 4.3g · 첨가물 향료</small></span></li><li><img loading="lazy" decoding="async" src="thumb/yegam.webp" alt=""><span><b>예감 오리지널 1봉<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 1봉 · 당류 3.8g · 나트륨 188mg · 포화지방 3.8g · 첨가물 쇼트닝류·유화제·향료 → 대신: 자가비</small></span></li></ul></article><article id="k-corn"><h3>옥수수 과자</h3><p class="nogreen">모두 사도 돼요. 꼬깔콘·콘칩은 첨가물 0개, 꼬북칩·썬칩엔 고감미료가 들어 있어요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/cornchip.webp" alt=""><span><b>콘칩 군옥수수맛<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 2/5봉 · 당류 0.9g · 나트륨 159mg · 포화지방 3.6g · 첨가물 없음</small></span></li><li><img loading="lazy" decoding="async" src="thumb/kkokal.webp" alt=""><span><b>꼬깔콘 고소한맛<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 반 봉지 · 당류 1g · 나트륨 170mg · 포화지방 3.6g · 첨가물 없음</small></span></li><li><img loading="lazy" decoding="async" src="thumb/sun.webp" alt=""><span><b>썬칩 오리지널<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 반 봉지 · 당류 2g · 나트륨 130mg · 포화지방 3.2g · 첨가물 고감미료</small></span></li><li><img loading="lazy" decoding="async" src="thumb/kkobuk.webp" alt=""><span><b>꼬북칩 콘스프맛<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 2/5봉 · 당류 2g · 나트륨 210mg · 포화지방 4.1g · 첨가물 고감미료</small></span></li></ul></article><article id="k-salty"><h3>짭짤한 밀가루 과자</h3><p class="nogreen">새우깡만 사도 돼요. 먹태깡·오징어땅콩은 생각보다 달고, 고래밥은 첨가물 3개예요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/saewoo.webp" alt=""><span><b>새우깡 오리지널<span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></b><small>30g = 약 1/3봉 · 당류 1.8g · 나트륨 204mg · 포화지방 2.7g · 첨가물 없음</small></span></li><li><img loading="lazy" decoding="async" src="thumb/ojing.webp" alt=""><span><b>오징어땅콩<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 1/3봉 · 당류 6g · 나트륨 99mg · 포화지방 1.8g · 첨가물 없음 → 대신: 새우깡</small></span></li><li><img loading="lazy" decoding="async" src="thumb/muktae.webp" alt=""><span><b>먹태깡 청양마요맛<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 반 봉지 · 당류 9.5g · 나트륨 210mg · 포화지방 1.9g · 첨가물 향료 → 대신: 새우깡</small></span></li><li><img loading="lazy" decoding="async" src="thumb/gorae.webp" alt=""><span><b>고래밥 볶음양념맛<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 2/3봉 · 당류 3.3g · 나트륨 209mg · 포화지방 2.3g · 첨가물 쇼트닝류·유화제·고감미료 → 대신: 새우깡</small></span></li></ul></article><article id="k-sweet"><h3>달콤한 스낵</h3><p class="nogreen">이 종류엔 사도 돼요가 없어요. 그나마 <b>맛동산</b>이에요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/matdong.webp" alt=""><span><b>맛동산<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 1/3봉 · 당류 7g · 나트륨 15mg · 포화지방 1.5g · 첨가물 쇼트닝류</small></span></li><li><img loading="lazy" decoding="async" src="thumb/ggul.webp" alt=""><span><b>꿀꽈배기<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 1/3봉 · 당류 7g · 나트륨 77mg · 포화지방 2.7g · 첨가물 향료</small></span></li><li><img loading="lazy" decoding="async" src="thumb/banana.webp" alt=""><span><b>바나나킥<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 2/5봉 · 당류 14.8g · 나트륨 40mg · 포화지방 0.7g · 첨가물 향료</small></span></li></ul></article><article id="k-choco"><h3>초코 과자</h3><p class="nogreen">이 종류엔 사도 돼요가 없어요. 그나마 <b>빼빼로</b>예요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/pepero.webp" alt=""><span><b>빼빼로 오리지널<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 15개 · 당류 8.3g · 나트륨 139mg · 포화지방 3.9g · 첨가물 쇼트닝류·향료</small></span></li><li><img loading="lazy" decoding="async" src="thumb/chocopie.webp" alt=""><span><b>초코파이 情 1개<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 3/4개 · 당류 10.8g · 나트륨 69mg · 포화지방 3.2g · 첨가물 쇼트닝류·유화제·향료 → 대신: 빼빼로</small></span></li><li><img loading="lazy" decoding="async" src="thumb/homerun.webp" alt=""><span><b>홈런볼 초코<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 15개 · 당류 9.6g · 나트륨 57mg · 포화지방 4.2g · 첨가물 쇼트닝류·유화제·향료 → 대신: 빼빼로</small></span></li><li><img loading="lazy" decoding="async" src="thumb/kancho.webp" alt=""><span><b>칸쵸 초코<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 12개 · 당류 11.6g · 나트륨 80mg · 포화지방 3.7g · 첨가물 쇼트닝류·유화제·향료 → 대신: 빼빼로</small></span></li><li><img loading="lazy" decoding="async" src="thumb/oreo.webp" alt=""><span><b>오레오 오리지널 1봉<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 3/5봉 · 당류 11.5g · 나트륨 156mg · 포화지방 2.9g · 첨가물 쇼트닝류·유화제·향료 → 대신: 빼빼로</small></span></li></ul></article><article id="k-biscuit"><h3>비스킷·쿠키</h3><p class="nogreen">이 종류엔 사도 돼요가 없어요. 그나마 <b>에이스</b>예요.</p><ul class="mini"><li><img loading="lazy" decoding="async" src="thumb/ace.webp" alt=""><span><b>에이스<span class="sig y"><i aria-hidden="true"></i>가끔만</span></b><small>30g = 약 7개 · 당류 3g · 나트륨 170mg · 포화지방 4.6g · 첨가물 쇼트닝류·향료</small></span></li><li><img loading="lazy" decoding="async" src="thumb/margaret.webp" alt=""><span><b>마가렛트 오리지널 1봉(2개)<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 3개 · 당류 7.9g · 나트륨 104mg · 포화지방 4g · 첨가물 쇼트닝류·유화제·향료 → 대신: 에이스</small></span></li><li><img loading="lazy" decoding="async" src="thumb/couque.webp" alt=""><span><b>쿠크다스 화이트 1봉(1개)<span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></b><small>30g = 약 4개 · 당류 11.7g · 나트륨 60mg · 포화지방 6.3g · 첨가물 쇼트닝류·유화제·향료 → 대신: 에이스</small></span></li></ul></article><article><h3>의외였던 과자</h3><ul class="facts2">
+<li><b>바나나킥</b> 30g 당류 14.8g, 24종 중 가장 높아요.</li>
+<li><b>허니버터칩</b> 이름과 달리 30g 당류 1.5g, 첨가물 0개.</li>
+<li><b>고래밥</b> 2탄 우승인데 첨가물이 3개라 바꿔 주세요.</li>
+<li><b>자가비</b> 1탄 우승. 첨가물 0개, 나트륨이 감자 과자 중 가장 낮아요.</li>
+<li><b>오징어땅콩</b> 짭짤해 보여도 30g 당류가 6g이에요.</li></ul></article></div></section><section id="save"><h2>신호등표 한 장으로 저장하기</h2>
+<p class="sub">과자 살 때 꺼내 보세요.</p>
+<button type="button" class="saveimg" id="openview" aria-label="신호등표 크게 보기"><img loading="lazy" decoding="async" src="sheet.jpg" alt="아이 과자 24종 신호등 한 장 요약"><span class="zoomhint">눌러서 크게 보기</span></button>
+<p class="howto1">사진을 <b>꾹 눌러 저장</b>하세요. 안 되면 캡처해도 돼요.</p></section><section id="compare"><h2>24종 숫자 비교</h2><p class="sub">옆으로 밀어 보세요. <span class="pinkdot"></span> 한 봉지 다 먹으면 넘음 · <span class="edgedot"></span> 아슬아슬</p><div class="tablewrap"><table><thead><tr><th scope="col">과자 · 한 봉지</th><th>신호등</th><th>첨가물</th><th>30g 먹으면 넘는 것</th><th>한 봉지 열량</th><th>한 봉지 당류</th><th>한 봉지 포화지방</th><th>한 봉지 나트륨</th></tr></thead><tbody><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/jagabee.webp" alt=""><span><b>자가비</b><small>짭짤한맛 · 45g</small><small class="pt">30g = 약 2/3봉</small><em class="wc">🏆 1탄 우승</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="muted">0개<small></small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 포화지방</small></td><td class="num edge">278kcal</td><td class="num">0.8g</td><td class="num over">6.9g</td><td class="num">90mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/honey.webp" alt=""><span><b>허니버터칩</b><small>60g</small><small class="pt">30g = 약 반 봉지</small></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="muted">0개<small></small></td><td class="muted">없음</td><td class="num over">325kcal</td><td class="num">3g</td><td class="num over">7g</td><td class="num edge">230mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/cornchip.webp" alt=""><span><b>콘칩</b><small>군옥수수맛 · 70g</small><small class="pt">30g = 약 2/5봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="muted">0개<small></small></td><td class="muted">없음</td><td class="num over">379kcal</td><td class="num">2.1g</td><td class="num over">8.4g</td><td class="num over">371mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/kkokal.webp" alt=""><span><b>꼬깔콘</b><small>고소한맛 · 67g</small><small class="pt">30g = 약 반 봉지</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="muted">0개<small></small></td><td class="muted">없음</td><td class="num over">368kcal</td><td class="num">2.2g</td><td class="num over">8g</td><td class="num over">380mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/saewoo.webp" alt=""><span><b>새우깡</b><small>오리지널 · 90g</small><small class="pt">30g = 약 1/3봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="muted">0개<small></small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 나트륨</small></td><td class="num over">464kcal</td><td class="num">5.4g</td><td class="num over">8.1g</td><td class="num over">612mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/pringles.webp" alt=""><span><b>프링글스</b><small>오리지널 · 110g</small><small class="pt">30g = 약 1/4통</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="ad">1개<small>유화제</small></td><td class="muted">없음</td><td class="num over">575kcal</td><td class="num">0g</td><td class="num over">13.5g</td><td class="num over">516mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/sun.webp" alt=""><span><b>썬칩</b><small>오리지널 · 66g</small><small class="pt">30g = 약 반 봉지</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="ad">1개<small>고감미료</small></td><td class="muted">없음</td><td class="num over">343kcal</td><td class="num">4.4g</td><td class="num over">7g</td><td class="num over">286mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/pokachip.webp" alt=""><span><b>포카칩</b><small>오리지널 · 66g</small><small class="pt">30g = 약 반 봉지</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="ad">1개<small>향료</small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 포화지방</small></td><td class="num over">368kcal</td><td class="num">1.7g</td><td class="num over">9.5g</td><td class="num over">253mg</td></tr><tr class="g"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/kkobuk.webp" alt=""><span><b>꼬북칩</b><small>콘스프맛 · 80g</small><small class="pt">30g = 약 2/5봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></td><td class="ad">1개<small>고감미료</small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 포화지방·나트륨</small></td><td class="num over">456kcal</td><td class="num">5.3g</td><td class="num over">10.9g</td><td class="num over">560mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/matdong.webp" alt=""><span><b>맛동산</b><small>90g</small><small class="pt">30g = 약 1/3봉</small></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">1개<small>쇼트닝류</small></td><td class="o30">당류</td><td class="num over">450kcal</td><td class="num over">21g</td><td class="num edge">4.5g</td><td class="num">45mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/banana.webp" alt=""><span><b>바나나킥</b><small>75g</small><small class="pt">30g = 약 2/5봉</small></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">1개<small>향료</small></td><td class="o30">당류</td><td class="num over">315kcal</td><td class="num over">37g</td><td class="num">1.7g</td><td class="num">100mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/muktae.webp" alt=""><span><b>먹태깡</b><small>청양마요맛 · 60g</small><small class="pt">30g = 약 반 봉지</small></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">1개<small>향료</small></td><td class="o30">당류<small class="edgetxt">아슬아슬: 나트륨</small></td><td class="num edge">280kcal</td><td class="num over">19g</td><td class="num">3.7g</td><td class="num over">420mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/ojing.webp" alt=""><span><b>오징어땅콩</b><small>98g</small><small class="pt">30g = 약 1/3봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="muted">0개<small></small></td><td class="o30">당류</td><td class="num over">486kcal</td><td class="num over">19.6g</td><td class="num over">5.9g</td><td class="num over">323mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/ggul.webp" alt=""><span><b>꿀꽈배기</b><small>90g</small><small class="pt">30g = 약 1/3봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">1개<small>향료</small></td><td class="o30">당류</td><td class="num over">450kcal</td><td class="num over">21g</td><td class="num over">8g</td><td class="num edge">230mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/ace.webp" alt=""><span><b>에이스</b><small>121g</small><small class="pt">30g = 약 7개</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">2개<small>쇼트닝류·향료</small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 포화지방</small></td><td class="num over">645kcal</td><td class="num over">12.1g</td><td class="num over">18.5g</td><td class="num over">686mg</td></tr><tr class="y"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/pepero.webp" alt=""><span><b>빼빼로</b><small>오리지널 · 54g</small><small class="pt">30g = 약 15개</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig y"><i aria-hidden="true"></i>가끔만</span></td><td class="ad">2개<small>쇼트닝류·향료</small></td><td class="o30">당류</td><td class="num edge">275kcal</td><td class="num over">15g</td><td class="num over">7g</td><td class="num over">250mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/gorae.webp" alt=""><span><b>고래밥</b><small>볶음양념맛 · 46g</small><small class="pt">30g = 약 2/3봉</small><em class="wc">🏆 2탄 우승</em></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·고감미료</small></td><td class="muted">없음<small class="edgetxt">아슬아슬: 나트륨</small></td><td class="num">206kcal</td><td class="num">5g</td><td class="num">3.5g</td><td class="num over">320mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/yegam.webp" alt=""><span><b>예감</b><small>오리지널 1봉 · 32g</small><small class="pt">30g = 약 1봉</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="muted">없음</td><td class="num">158kcal</td><td class="num">4g</td><td class="num">4g</td><td class="num">200mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/margaret.webp" alt=""><span><b>마가렛트</b><small>오리지널 1봉(2개) · 22g</small><small class="pt">30g = 약 3개</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류</td><td class="num">111kcal</td><td class="num">5.8g</td><td class="num">3g</td><td class="num">77mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/chocopie.webp" alt=""><span><b>초코파이 情</b><small>1개 · 39g</small><small class="pt">30g = 약 3/4개</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류</td><td class="num">171kcal</td><td class="num over">14g</td><td class="num edge">4.1g</td><td class="num">90mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/homerun.webp" alt=""><span><b>홈런볼</b><small>초코 · 46g</small><small class="pt">30g = 약 15개</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류<small class="edgetxt">아슬아슬: 포화지방</small></td><td class="num edge">267kcal</td><td class="num over">14.7g</td><td class="num over">6.4g</td><td class="num">87mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/kancho.webp" alt=""><span><b>칸쵸</b><small>초코 · 54g</small><small class="pt">30g = 약 12개</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류</td><td class="num edge">270kcal</td><td class="num over">20.9g</td><td class="num over">6.6g</td><td class="num">143mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/couque.webp" alt=""><span><b>쿠크다스</b><small>화이트 1봉(1개) · 8g</small><small class="pt">30g = 약 4개</small></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류·포화지방</td><td class="num">44kcal</td><td class="num">3.1g</td><td class="num">1.7g</td><td class="num">16mg</td></tr><tr class="r"><th scope="row"><span class="tprod"><img loading="lazy" decoding="async" src="thumb/oreo.webp" alt=""><span><b>오레오</b><small>오리지널 1봉 · 50g</small><small class="pt">30g = 약 3/5봉</small><em class="bw">덜어서 주세요</em></span></span></th><td class="sg"><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></td><td class="ad">3개<small>쇼트닝류·유화제·향료</small></td><td class="o30">당류</td><td class="num">243kcal</td><td class="num over">19.2g</td><td class="num over">4.9g</td><td class="num over">260mg</td></tr></tbody></table></div>
+<p class="scrollhint">한 봉지 = 낱봉(상자 과자는 안에 든 1봉) · 식약처 DB · 26.11.10</p></section><section id="detail"><h2>과자별 원재료 보기</h2><p class="sub">눌러서 원재료와 출처를 보세요.</p><div class="details"><details><summary><img loading="lazy" decoding="async" src="thumb/jagabee.webp" alt=""><span><b>자가비 짭짤한맛</b><small>45g · 첨가물 0개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 2/3봉</b> (한 봉지 45g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>185kcal</span><span class=""><small>30g 당류</small>0.5g</span><span class="edge"><small>30g 포화지방</small>4.6g</span><span class=""><small>30g 나트륨</small>60mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+
+
+<p class="ing"><b>원재료</b> 감자(미국산), 팜올레인유, 복합조미식품(짭짤한맛시즈닝B), 토코페롤</p>
+<p class="note">100g당 617kcal · 당류 1.67g · 포화지방 15.33g · 나트륨 200mg (식약처 식품영양성분 DB) · 원재료 출처: 판매처 상품 정보 고시</p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/honey.webp" alt=""><span><b>허니버터칩</b><small>60g · 첨가물 0개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 반 봉지</b> (한 봉지 60g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>163kcal</span><span class=""><small>30g 당류</small>1.5g</span><span class=""><small>30g 포화지방</small>3.5g</span><span class=""><small>30g 나트륨</small>115mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+
+
+<p class="ing"><b>원재료</b> 감자(국내산),혼합식용유[팜올레인유(말레시아산),옥배유{옥수수(외국산(러시아,헝가리,세르비아 등))},토코페롤(혼합형)],복합조미식품[허니버터맛시즈닝{정제소금(국내산),탈지분유(미국산),버터혼합분말(가공버터(호주산)),아카시아꿀분말(아카시아벌꿀(국내산)),고메버터(프랑스산)}] 우유,대두,밀,조개류(굴) 함유</p>
+<p class="note">100g당 542kcal · 당류 5g · 포화지방 11.67g · 나트륨 383mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801019606540">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/cornchip.webp" alt=""><span><b>콘칩 군옥수수맛</b><small>70g · 첨가물 0개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 2/5봉</b> (한 봉지 70g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>163kcal</span><span class=""><small>30g 당류</small>0.9g</span><span class=""><small>30g 포화지방</small>3.6g</span><span class=""><small>30g 나트륨</small>159mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+
+
+<p class="ing"><b>원재료</b> 옥분68.88%(옥수수:호주산),혼합식용유[팜올레인유59.98%(말레이시아산),해바라기유40%{외국산(우크라이나,말레이시아,스페인)},토코페롤(혼합형)],군옥수수맛시즈닝[키베이스C(우육:호주산),볶음천일염(천일염:국내산신안군),로스트콘파우더{옥수수:외국산(미국,호주,브라질)},알파콘C{옥수수분말(프랑스산)}],천일염(신안군),해조칼슘,탄산수소나트륨,우유,대두,쇠고기함유</p>
+<p class="note">100g당 542kcal · 당류 3g · 포화지방 12g · 나트륨 530mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801111611312">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/kkokal.webp" alt=""><span><b>꼬깔콘 고소한맛</b><small>67g · 첨가물 0개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 반 봉지</b> (한 봉지 67g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>165kcal</span><span class=""><small>30g 당류</small>1g</span><span class=""><small>30g 포화지방</small>3.6g</span><span class=""><small>30g 나트륨</small>170mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+
+
+<p class="ing"><b>원재료</b> 옥수수(호주산,이탈리아산), 혼합식용유(팜올레인유(말레이시아산), 해바라기유(외국산(우크라이나,스페인,말레이시아)], 설탕,플러스고소한맛씨즈닝(가공소금(미국산),기타가공품(영국산)}, 정제소금, 산도조절제, 대두, 밀 함유</p>
+<p class="note">100g당 550kcal · 당류 3.33g · 포화지방 12g · 나트륨 567mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801062883516">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/saewoo.webp" alt=""><span><b>새우깡 오리지널</b><small>90g · 첨가물 0개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1/3봉</b> (한 봉지 90g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>154kcal</span><span class=""><small>30g 당류</small>1.8g</span><span class=""><small>30g 포화지방</small>2.7g</span><span class="edge"><small>30g 나트륨</small>204mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+<p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+
+<p class="ing"><b>원재료</b> 소맥분(밀:미국산),미강유(태국산),옥수수전분{옥수수:외국산(러시아,헝가리,세르비아등)},새우(국산50%,미국산50%),팜유,맛베이스조미분말{건새우분말(새우:중국산),새우추출물분말(새우:미국산)},혼합제제(타피오카산화전분,말토덱스트린),새우풍미유,염미시즈닝,밀,새우,대두,우유함유</p>
+<p class="note">100g당 515kcal · 당류 6g · 포화지방 9g · 나트륨 680mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801043035989">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/pringles.webp" alt=""><span><b>프링글스 오리지널</b><small>110g · 첨가물 1개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1/4통</b> (1통 110g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>157kcal</span><span class=""><small>30g 당류</small>0g</span><span class=""><small>30g 포화지방</small>3.7g</span><span class=""><small>30g 나트륨</small>141mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 유화제(유화제)</p>
+<p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+
+<p class="ing"><b>원재료</b> 감자플레이크, 식물성유지, 옥수수가루, 밀전분, 유화제, 말토덱스트린, 정제소금, 구연산 밀 함유</p>
+<p class="note">100g당 523kcal · 당류 0g · 포화지방 12.3g · 나트륨 469mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8886467100017">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/sun.webp" alt=""><span><b>썬칩 오리지널</b><small>66g · 첨가물 1개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 반 봉지</b> (한 봉지 66g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>156kcal</span><span class=""><small>30g 당류</small>2g</span><span class=""><small>30g 포화지방</small>3.2g</span><span class=""><small>30g 나트륨</small>130mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 고감미료(아스파탐)</p>
+
+
+<p class="ing"><b>원재료</b> 통옥수수(호주산) 33%, 식물성유지(팜올레인유, 채종유), 통밀(미국산) 15%, 쌀, 귀리분말, 설탕, 핫스파이시맛시즈닝[아스파탐(감미료/페닐알라닌 함유)]</p>
+<p class="note">100g당 520kcal · 당류 6.67g · 포화지방 10.67g · 나트륨 433mg (식약처 식품영양성분 DB) · 원재료 출처: 제품 포장 표기</p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/pokachip.webp" alt=""><span><b>포카칩 오리지널</b><small>66g · 첨가물 1개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 반 봉지</b> (한 봉지 66g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>167kcal</span><span class=""><small>30g 당류</small>0.8g</span><span class="edge"><small>30g 포화지방</small>4.3g</span><span class=""><small>30g 나트륨</small>115mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 향료(합성향료)</p>
+
+
+<p class="ing"><b>원재료</b> 생감자 90 %(국내산), 식물성유지[팜올레인유 말레이시아산, 고올레산해바라기유 외국산(스페인산, 아르헨티나산, 우크라이나산)], 조미가공염, 합성향료</p>
+<p class="note">100g당 557kcal · 당류 2.5g · 포화지방 14.33g · 나트륨 383mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801117782801">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/kkobuk.webp" alt=""><span><b>꼬북칩 콘스프맛</b><small>80g · 첨가물 1개</small></span><span class="sig g"><i aria-hidden="true"></i>사도 돼요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 2/5봉</b> (한 봉지 80g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>171kcal</span><span class=""><small>30g 당류</small>2g</span><span class="edge"><small>30g 포화지방</small>4.1g</span><span class="edge"><small>30g 나트륨</small>210mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 고감미료(수크랄로스(감미료))</p>
+
+
+<p class="ing"><b>원재료</b> 꼬북칩펠렛[콘스낵믹스 네덜란드산(볶음옥수수가루, 정백당, 식염), 옥수수가루(네덜란드산 98%, 호주산 2%), 식물성유지, 산도조절제, 스위트콘파우더 미국산), 식물성유지(팜올레인유 말레이시아산, 채종유 호주산), 콘스프맛시즈닝[백설탕, 로스트콘파우더(로스트콘베이스분말 (콘그릿츠 옥수수 외국산: 호주산, 브라질산,우크라이나산)), 스위트콘파우더 미국산, 정제소금, 과당, 파슬리, 수크랄로스(감미료)]밀, 우유, 대두, 쇠고기 함유</p>
+<p class="note">100g당 570kcal · 당류 6.67g · 포화지방 13.67g · 나트륨 700mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://lottemartzetta.com/products/OS8801117166007/details">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/matdong.webp" alt=""><span><b>맛동산</b><small>90g · 첨가물 1개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1/3봉</b> (한 봉지 90g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>150kcal</span><span class=""><small>30g 당류</small>7g</span><span class=""><small>30g 포화지방</small>1.5g</span><span class=""><small>30g 나트륨</small>15mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 쇼트닝류(쇼트닝)</p>
+<p class="note">당알코올(D-소비톨)은 점수에 넣지 않았어요</p>
+
+<p class="ing"><b>원재료</b> 밀가루{밀(미국산)},혼합식용유[옥배유{외국산(러시아,헝가리,세르비아 등)},고올레산해바라기유(아르헨티나산),올레오레진로즈메리,토코페롤(혼합형)],설탕,물엿,땅콩 또는 견과류가공품{땅콩(중국산)},볶음소맥분,난백액,D-소비톨,당류가공품,효모,기타가공품,쇼트닝,난황액,정제소금,산도조절제1,곡류가공품,효소제,산도조절제2,동결건조유산균(사균체) 밀,대두,땅콩,계란,우유 함유</p>
+<p class="note">100g당 500kcal · 당류 23.33g · 포화지방 5g · 나트륨 50mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801019603440">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/banana.webp" alt=""><span><b>바나나킥</b><small>75g · 첨가물 1개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 2/5봉</b> (한 봉지 75g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>126kcal</span><span class="over"><small>30g 당류</small>14.8g</span><span class=""><small>30g 포화지방</small>0.7g</span><span class=""><small>30g 나트륨</small>40mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 향료(합성향료(바나나향,분말바나나향,바나나컴파운드향))</p>
+
+
+<p class="ing"><b>원재료</b> 콘밀(옥수수:프랑스산50%,호주산50%),정백당,미강유(태국산),바나나분말(에콰도르산),팜유,탈지분유,합성향료(바나나향,분말바나나향,바나나컴파운드향),정제염,난백분,강황분말 우유,계란 함유</p>
+<p class="note">100g당 420kcal · 당류 49.33g · 포화지방 2.27g · 나트륨 133mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801043036634">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/muktae.webp" alt=""><span><b>먹태깡 청양마요맛</b><small>60g · 첨가물 1개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 반 봉지</b> (한 봉지 60g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>140kcal</span><span class="over"><small>30g 당류</small>9.5g</span><span class=""><small>30g 포화지방</small>1.9g</span><span class="edge"><small>30g 나트륨</small>210mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 향료(합성향료2종)</p>
+<p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+<p class="alt"><b>같은 종류에서 대신</b> 새우깡 (사도 돼요)</p>
+<p class="ing"><b>원재료</b> 북어파스타[중국산: 혼합제제(타피오카산화전분, 말토덱스트린), 옥수수전분, 북어엑기스, 북어엑기스분말], 정백당, 청양마요소스맛시즈닝[빵가루, 마요네즈맛분말, 구운북어채분말, 청양초시즈닝분말, 미립당], 미강유(태국산), 팜유, 합성향료2종</p>
+<p class="note">100g당 467kcal · 당류 31.67g · 포화지방 6.17g · 나트륨 700mg (식약처 식품영양성분 DB) · 원재료 출처: 제품 포장 표기</p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/ojing.webp" alt=""><span><b>오징어땅콩</b><small>98g · 첨가물 0개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1/3봉</b> (한 봉지 98g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>149kcal</span><span class=""><small>30g 당류</small>6g</span><span class=""><small>30g 포화지방</small>1.8g</span><span class=""><small>30g 나트륨</small>99mg</span></div>
+<p><b>점수에 들어간 첨가물 0개</b> 없음</p>
+<p class="note">색소(안나토색소)는 들어 있지만 점수에 넣지 않았어요</p>
+<p class="alt"><b>같은 종류에서 대신</b> 새우깡 (사도 돼요)</p>
+<p class="ing"><b>원재료</b> 가공땅콩(중국산/땅콩, 밀가루, 물엿), 백설탕, 밀가루(밀 미국산), 찰옥수수전분1(옥수수 미국산), 찰옥수수전분2, 식물성유지, 변성전분, 산도조절제, 오징어채(오징어 페루산), 맛식염, 물엿, 새우엑기스, 식염, 안나토색소 땅콩 30%, 오징어채 0.9%</p>
+<p class="note">100g당 496kcal · 당류 20g · 포화지방 6g · 나트륨 330mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801117760908">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/ggul.webp" alt=""><span><b>꿀꽈배기</b><small>90g · 첨가물 1개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1/3봉</b> (한 봉지 90g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>150kcal</span><span class=""><small>30g 당류</small>7g</span><span class=""><small>30g 포화지방</small>2.7g</span><span class=""><small>30g 나트륨</small>77mg</span></div>
+<p><b>점수에 들어간 첨가물 1개</b> 향료(합성향료1, 합성향료2)</p>
+<p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+
+<p class="ing"><b>원재료</b> 소맥분(밀 미국산), 정백당,미강유(태국산),옥수수전분(옥수수 외국산 (러시아,헝가리,세르비아 등),혼합제제(타피오카산화전분,말토덱스트린),팜유,알파옥수수전분,고소미조미분말,아카시아꿀(국산),발효사과농축액(국산),감초농축액,현미조청,정제염,합성향료1,합성향료2,밀,우유함유</p>
+<p class="note">100g당 500kcal · 당류 23.33g · 포화지방 8.89g · 나트륨 256mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801043026888">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/ace.webp" alt=""><span><b>에이스</b><small>121g · 첨가물 2개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 7개</b> (121g에 약 28개(1개 약 4.3g))</p>
+<div class="g30"><span class=""><small>30g 열량</small>160kcal</span><span class=""><small>30g 당류</small>3g</span><span class="edge"><small>30g 포화지방</small>4.6g</span><span class=""><small>30g 나트륨</small>170mg</span></div>
+<p><b>점수에 들어간 첨가물 2개</b> 쇼트닝류(쇼트닝, 가공유지{에스테르화유}) / 향료(합성향료(밀크향))</p>
+
+
+<p class="ing"><b>원재료</b> 밀가루{밀(미국산)},쇼트닝[팜유(말레이시아산),가공유지{에스테르화유:팜올레인유(말레이시아산),팜유(말레이시아산)}],혼합식용유{팜올레인유(말레이시아산),팜유(말레이시아산),올레오레진로즈메리},설탕,곡류가공품,포도당,기타가공품,전지분유,정제소금,재제소금,가공유크림,팽창제,영양강화제,합성향료(밀크향),비타민B1염산염,비타민B2,혼합제제(효모,밀가루),효소제 밀,쇠고기,우유 함유</p>
+<p class="note">100g당 533kcal · 당류 10g · 포화지방 15.33g · 나트륨 567mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801019312069">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/pepero.webp" alt=""><span><b>빼빼로 오리지널</b><small>54g · 첨가물 2개</small></span><span class="sig y"><i aria-hidden="true"></i>가끔만</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 15개</b> (54g에 27개)</p>
+<div class="g30"><span class=""><small>30g 열량</small>153kcal</span><span class="edge"><small>30g 당류</small>8.3g</span><span class=""><small>30g 포화지방</small>3.9g</span><span class=""><small>30g 나트륨</small>139mg</span></div>
+<p><b>점수에 들어간 첨가물 2개</b> 쇼트닝류(가공유지, 쇼트닝) / 향료(향료, 아세토인, 메틸 p-tert-부틸페닐아세테이트)</p>
+<p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+
+<p class="ing"><b>원재료</b> 밀가루(밀:미국산,캐나다산),초콜릿(설탕,코코아매스(코코아빈;가나산),가공유지(싱가포르산),유당,혼합분유),설탕,쇼트닝(팜유,팜올레인유;말레이시아산),가공연유,가공버터,전분가공품,맥아엑기스,전지분골드1,정제소금,산도조절제3종,기타과당,혼합제제(말토덱스트린,밀가루,변성전분,아세토인,비타민B1염산염, 비타민C,카제인나트륨,알긴산프로필렌글리콜,메틸 p-tert-부틸페닐아세테이트),향료,효소제,효모 밀, 우유, 대두, 땅콩 함유</p>
+<p class="note">100g당 509kcal · 당류 27.78g · 포화지방 12.96g · 나트륨 463mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://lottemartzetta.com/products/OS8801062012701/details">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/gorae.webp" alt=""><span><b>고래밥 볶음양념맛</b><small>46g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 2/3봉</b> (한 봉지 46g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>134kcal</span><span class=""><small>30g 당류</small>3.3g</span><span class=""><small>30g 포화지방</small>2.3g</span><span class="edge"><small>30g 나트륨</small>209mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(쇼트닝(팜유·팜올레인유·우지)) / 유화제(유화제) / 고감미료(아스파탐)</p>
+
+<p class="alt"><b>같은 종류에서 대신</b> 새우깡 (사도 돼요)</p>
+<p class="ing"><b>원재료</b> 밀가루(밀/미국산), 변성전분, 알파옥수수분말[옥수수/외국산(인도,호주,브라질)], 백설탕, 쇼트닝(팜유/말레이시아산, 팜올레인유/말레이시아산, 우지/호주산), 볶음양념맛시즈닝[감미료, 아스파탐(페닐알라닌 함유)], 식물성유지, 전분, 바베큐양념페이스트, 유화제, 식염, 패각칼슘, 산도조절제, 복합조미식품</p>
+<p class="note">100g당 448kcal · 당류 10.87g · 포화지방 7.61g · 나트륨 696mg (식약처 식품영양성분 DB) · 원재료 출처: 제품 포장 표기</p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/yegam.webp" alt=""><span><b>예감 오리지널 1봉</b><small>32g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 1봉</b> (1봉 32g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>148kcal</span><span class=""><small>30g 당류</small>3.8g</span><span class=""><small>30g 포화지방</small>3.8g</span><span class=""><small>30g 나트륨</small>188mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(가공유지(팜스테아린에스테르화유)) / 유화제(유화제(감자분말 속)) / 향료(합성향료)</p>
+
+<p class="alt"><b>같은 종류에서 대신</b> 자가비 (사도 돼요)</p>
+<p class="ing"><b>원재료</b> 감자분말(미국산 69%, 폴란드산 31% / 감자, 유화제, 산도조절제), 식물성유지1[팜올레인유 말레이시아산, 가공유지(팜스테아린에스테르화유 말레이시아산)], 전분가공품1 미국산, 식물성유지2, 백설탕, 전분가공품2, 알파옥수수분말, 감자맛분말, 유단백혼합분말, 산도조절제1, 조미염, 산도조절제2, 식염, 전지분유, 찐감자맛분말, 효소제, 합성향료</p>
+<p class="note">100g당 494kcal · 당류 12.5g · 포화지방 12.5g · 나트륨 625mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801117282202">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/margaret.webp" alt=""><span><b>마가렛트 오리지널 1봉(2개)</b><small>22g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 3개</b> (1개 11g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>152kcal</span><span class="edge"><small>30g 당류</small>7.9g</span><span class=""><small>30g 포화지방</small>4g</span><span class=""><small>30g 나트륨</small>104mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(쇼트닝(가공유지:팜핵에스테르화유, 우지), 마가린, 쇼트닝II) / 유화제(레시틴, 유화제) / 향료(향료3종)</p>
+<p class="note">당알코올(D-소비톨액/폴리글리시톨시럽)은 점수에 넣지 않았어요</p><p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+<p class="alt"><b>같은 종류에서 대신</b> 에이스 (가끔만)</p>
+<p class="ing"><b>원재료</b> 밀가루(밀:미국산),케익분말[밀가루(밀:미국산),설탕,전란액(국내산),채종유,가공버터], 쇼트닝I[가공유지(팜핵에스테르화유;말레이시아산),우지(호주산),팜유,팜스테아린유,레시틴],기타설탕(원당,전분),전란액, D-소비톨액,글리세린,땅콩 또는 견과류가공품,폴리글리시톨시럽,마가린,혼합분유,당류가공품,쇼트닝II,포도당,곡류가공품I,곡류가공품II,혼합제제I(변성전분,설탕,덱스트린),아몬드분말,당류가공품II,주정,정제소금,혼합제제II (제일인산칼슘,탄산수소나트륨, L-주석산수소칼륨,전분),버터,산도조절제, 유화제,레시틴,향료3종, 가공치즈,산도조절제II,팜추출물 밀,달걀, 우유,대두, 땅콩, 쇠고기 함유</p>
+<p class="note">100g당 506kcal · 당류 26.2g · 포화지방 13.5g · 나트륨 348mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://lottemartzetta.com/products/OS8801062890071/details">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/chocopie.webp" alt=""><span><b>초코파이 情 1개</b><small>39g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 3/4개</b> (1개 39g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>131kcal</span><span class="over"><small>30g 당류</small>10.8g</span><span class=""><small>30g 포화지방</small>3.2g</span><span class=""><small>30g 나트륨</small>69mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(쇼트닝) / 유화제(유화제) / 향료(합성향료 4종)</p>
+
+<p class="alt"><b>같은 종류에서 대신</b> 빼빼로 (가끔만)</p>
+<p class="ing"><b>원재료</b> 백설탕, 밀가루(밀 미국산), 물엿, 쇼트닝(팜유 말레이시아산, 팜올레인유 말레이시아산), 식물성유지1(말레이시아산), 전지분유, 코코아분말1, 코코아분말2, 함수포도당, 젤라틴(돼지), 산도조절제 3종, 전란액, 식염, 코코아매스 2종, 합성향료 4종, 혼합제제(카제인나트륨, 수산화칼슘, 아라비아검), 유화제, 잔탄검, 유당, 식물성유지2</p>
+<p class="note">100g당 438kcal · 당류 35.9g · 포화지방 10.51g · 나트륨 231mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801117534912">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/homerun.webp" alt=""><span><b>홈런볼 초코</b><small>46g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 15개</b> (1개 약 2g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>174kcal</span><span class="over"><small>30g 당류</small>9.6g</span><span class="edge"><small>30g 포화지방</small>4.2g</span><span class=""><small>30g 나트륨</small>57mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(마가린, 가공유지(팜스테아린경화에스테르화유), 팜핵경화에스테르화유) / 유화제(유화제(마가린 속), 유화제) / 향료(합성향료(바닐라향))</p>
+
+<p class="alt"><b>같은 종류에서 대신</b> 빼빼로 (가끔만)</p>
+<p class="ing"><b>원재료</b> 홈런볼초코[설탕,혼합식용유{채종유(호주산),가공유지(팜스테아린경화에스테르화유(말레시아산),팜핵경화에스테르화유(말레시아산))},혼합분유{전지분유(네덜란드산)},코코아분말,땅콩버터],전란액(국산),마가린{팜유(말레시아산),정제수,우지(호주산),해바라기유,팜스테아린유,유화제},밀가루,난백액,찰옥수수알파전분,기타가공품,정제소금,유화제,산도조절제,합성향료(바닐라향),비타민B2 우유,땅콩,계란,밀,쇠고기,대두 함유</p>
+<p class="note">100g당 580kcal · 당류 32g · 포화지방 14g · 나트륨 190mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://emile.emarteveryday.co.kr/product/ProductView?strCode=4006&amp;skuCode=8801019306495">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/kancho.webp" alt=""><span><b>칸쵸 초코</b><small>54g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 12개</b> (1개 약 2.5g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>150kcal</span><span class="over"><small>30g 당류</small>11.6g</span><span class=""><small>30g 포화지방</small>3.7g</span><span class=""><small>30g 나트륨</small>80mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(가공유지(팜핵유), 가공유지, 팜분별유) / 유화제(글리세린지방산에스테르, 레시틴) / 향료(향료4종)</p>
+<p class="note">색소(홍국색소)는 들어 있지만 점수에 넣지 않았어요</p><p class="note">당알코올(D-말티톨(감미료))은 점수에 넣지 않았어요</p><p class="note">말토덱스트린·덱스트린 들어 있음(당류 숫자에는 안 잡혀요)</p>
+<p class="alt"><b>같은 종류에서 대신</b> 빼빼로 (가끔만)</p>
+<p class="ing"><b>원재료</b> 밀가루(밀:미국산),설탕,혼합식용유[팜분별유(말레이시아산),가공유지(팜핵유:말레이시아산),팜유,가공유지,글리세린지방산에스테르],밀가루 II (밀:미국산,캐나다산),코코아매스, 혼합분유, 팜유,유당,D-말티톨(감미료), 가공유지,코코아파우더,산도조절제1,아몬드분말,덱스트린,정제소금,산도조절제II, 기타가공품,향료4종, 레시틴,혼합제제(효모,밀가루),효소제,볶음땅콩조각,홍국색소 밀, 대두,우유, 땅콩 함유</p>
+<p class="note">100g당 500kcal · 당류 38.78g · 포화지방 12.24g · 나트륨 265mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://lottemartzetta.com/products/OS8801062516735/details">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/couque.webp" alt=""><span><b>쿠크다스 화이트 1봉(1개)</b><small>8g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 4개</b> (1개 8g)</p>
+<div class="g30"><span class=""><small>30g 열량</small>166kcal</span><span class="over"><small>30g 당류</small>11.7g</span><span class="over"><small>30g 포화지방</small>6.3g</span><span class=""><small>30g 나트륨</small>60mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(쇼트닝[가공유지(팜에스테르화유, 경화유)], 가공유지1, 가공유지2, 정제가공유지) / 유화제(글리세린에스테르, 프로필렌글리콜에스테르, 소르비탄에스테르, 레시틴, 유화제) / 향료(합성향료, 바닐린)</p>
+<p class="note">당알코올(소비톨액(혼합제제1 속))은 점수에 넣지 않았어요</p>
+<p class="alt"><b>같은 종류에서 대신</b> 에이스 (가끔만)</p>
+<p class="ing"><b>원재료</b> 밀가루(밀:미국산),설탕,쇼트닝[가공유지(팜에스테르화유(말레이시아산),경화유), 식물성유지(팜올레인유(말레이시아산)}], 난백액(국산),가공유지1,유당,혼합분유,가공버터,가공유지2, 준초콜릿, 과채가공품, 기타가공품,혼합제제1(소비톨액,대두유,정제수,글리세린에스테르,프로필렌글리콜에스테르,프로필렌글리콜,소르비탄에스테르, 레시틴, 밀납),혼합식용유,유화제,밀크크럼,정제소금,산도조절제, 마스카포네치즈분말,혼합제제2(프로필렌글리콜, 바닐라오일), 혼합제제3(정제가공유지,합성향료), 바닐린 밀, 대두, 계란, 우유 함유</p>
+<p class="note">100g당 552kcal · 당류 39g · 포화지방 21g · 나트륨 200mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://lottemartzetta.com/products/OS8801111186124/details">판매처 상품 정보 고시</a></p>
+</div></details><details><summary><img loading="lazy" decoding="async" src="thumb/oreo.webp" alt=""><span><b>오레오 오리지널 1봉</b><small>50g · 첨가물 3개</small></span><span class="sig r"><i aria-hidden="true"></i>바꿔 주세요</span></summary>
+<div class="dbody">
+<p class="pt2"><b>30g = 약 3/5봉</b> (한 봉지 50g 기준)</p>
+<div class="g30"><span class=""><small>30g 열량</small>146kcal</span><span class="over"><small>30g 당류</small>11.5g</span><span class=""><small>30g 포화지방</small>2.9g</span><span class=""><small>30g 나트륨</small>156mg</span></div>
+<p><b>점수에 들어간 첨가물 3개</b> 쇼트닝류(가공유지{에스테르화유-팜스테아린유}) / 유화제(유화제, 레시틴) / 향료(바닐린, 향료)</p>
+
+<p class="alt"><b>같은 종류에서 대신</b> 빼빼로 (가끔만)</p>
+<p class="ing"><b>원재료</b> 밀가루(밀:미국산, 호주산), 설탕, 분당(설탕, 옥수수전분), 식물성유지[팜유(말레이시아산), 가공유지{에스테르화유-팜스테아린유(말레이시아산), 야자유(인도네시아산, 필리핀산)}, 혼합제제(해바라기유, 유화제, 정제수, 차카테킨)], 식물성유지[팜유(말레이시아산), 혼합제제(해바라기유), 유화제, 정제수, 차카테킨), 혼합제제(올레오레진로즈메리, 올레오레진세이지)], 포도당, 유당, 코코아분말(말레이시아 67%, 네덜란드산 33%) 4.6%, 물엿, 옥수수전분, 유청, 팽창제1, 팽창제2, 정제소금, 향료, 레시틴, 바닐린</p>
+<p class="note">100g당 486kcal · 당류 38.35g · 포화지방 9.77g · 나트륨 519mg (식약처 식품영양성분 DB) · 원재료 출처: <a href="https://www.costco.co.kr/Foods/Snack/CookieCracker/Nabisco-Oreo-Cookies-16kg-50g-x-32/p/685435">판매처 상품 정보 고시</a></p>
+</div></details></div></section><section id="rule"><div class="pick">
+<span class="tag">찐약사 아빠의 간식 규칙</span>
+<h2>사도 돼요도, 덜어서 주세요</h2>
+<ol class="steps">
+<li><b>그릇에 30g만</b> 덜고, 봉지는 바로 닫아요.</li>
+<li><b>영양정보는 몇 g 기준인지</b> 먼저 봐요. 총 내용량 ÷ 1회 제공량 = 몇 번 먹는 양이에요.</li>
+<li><b>바꿔 주세요 과자는</b> 같은 종류의 '대신' 과자로 바꿔요.</li>
+</ol>
+<a class="cta" href="https://www.instagram.com/zzin__yaksa/">이런 정리본 계속 받기 (찐약사 인스타 팔로우)</a>
+</div></section><section id="check"><h2>마지막으로</h2>
+<ul class="warnlist">
+<li>과자는 자주 바뀌어요. 살 때 포장 뒷면을 한 번 더 보세요.</li>
+<li>알레르기가 있으면 '함유' 표시를 꼭 보세요.</li>
+<li>당류 5g·나트륨 200mg은 찐약사 기준이에요.</li>
+<li>숫자는 식약처 DB 기준이라 포장 표기와 조금 다를 수 있어요.</li>
+<li>신호등은 "먹으면 안 된다"가 아니라 "덜 걸리는 쪽 고르기"예요.</li>
+</ul>
+<p class="note">출처: 식약처 식품영양성분 데이터베이스(100g당 영양 수치), 이마트에브리데이·롯데마트제타·롯데아이몰 상품 정보 고시와 제품 포장 표기. 매출 순위는 식품산업통계정보(FIS) 2025 상반기·2022 자료. 26.11.10 기준.</p>
+</section>
+<footer>찐약사 @zzin__yaksa · 아이 키우는 아빠 약사의 정리본<br>궁금한 점은 인스타 DM으로 편하게 물어봐 주세요.</footer>
+</main><div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="신호등표 크게 보기">
+<div class="vbar"><span>꾹 눌러 저장하세요</span><button type="button" id="zout" aria-label="작게">−</button><button type="button" id="zin" aria-label="크게">+</button><button type="button" class="close" id="vclose">닫기</button></div>
+<div class="vscroll"><img loading="lazy" decoding="async" src="sheet.jpg" alt="아이 과자 24종 신호등 한 장 요약 (확대)" id="vimg"></div></div>
+<script>
+(function(){var v=document.getElementById('viewer'),im=document.getElementById('vimg'),z=150;
+function set(n){z=Math.max(100,Math.min(400,n));im.style.width=z+'%';}
+function close(){v.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('openview').addEventListener('click',function(){v.classList.add('open');set(150);document.body.style.overflow='hidden';});
+document.getElementById('vclose').addEventListener('click',close);
+document.getElementById('zin').addEventListener('click',function(){set(z+50);});
+document.getElementById('zout').addEventListener('click',function(){set(z-50);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
+})();
+</script></body></html>
